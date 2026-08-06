@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>MECH A - Polytropic Process Calculator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <img src="{{ url_for('static', filename='logo.png') }}" class="logo">
+
+        <div>
+
+            <h1>POLYTROPIC PROCESS CALCULATOR</h1>
+
+            <h3>Developed by : MECH A</h3>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- MAIN CONTAINER -->
+
+    <div class="container">
+
+
+        <!-- LEFT SIDE -->
+
+        <div class="left">
+
+            <h2>Input Parameters</h2>
+
+            <label>Initial Pressure P1 (kPa)</label>
+
+            <input type="number" id="p1" value="100">
+
+
+            <label>Initial Volume V1 (m³)</label>
+
+            <input type="number" id="v1" value="0.1">
+
+
+            <label>Final Volume V2 (m³)</label>
+
+            <input type="number" id="v2" value="0.3">
+
+
+            <label>Polytropic Index n</label>
+
+            <input type="number" id="n" step="0.01" value="1.3">
+
+            <div class="buttons">
+
+                <button onclick="calculate()">
+                    Calculate
+                </button>
+
+                <button onclick="clearAll()">
+                    Clear
+                </button>
+
+                <button>
+                    Save PDF
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="right">
+
+            <h2>P-V Diagram</h2>
+
+            <canvas id="graph" width="700" height="420"></canvas>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- RESULTS -->
+
+    <div class="results">
+
+        <h2>Calculation Results</h2>
+
+        <textarea id="output" readonly></textarea>
+
+    </div>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
